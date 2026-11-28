@@ -28,7 +28,23 @@ export const getQuizzes = async (req, res, next ) => {
 // @access Private
 export const getQuizById = async (req, res, next ) => {
   try {
+    const quiz = await Quiz.findOne({
+      _id: req.params.id,
+      userId: req.user._id
+    });
 
+    if (!quiz) {
+      return res.status(404).json({
+        success: false,
+        error: 'Quiz not found',
+        statusCode: 404
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      data: quiz
+    });
   } catch (error) {
     next(error);
   }
