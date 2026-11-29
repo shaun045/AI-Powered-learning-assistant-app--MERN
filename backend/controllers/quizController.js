@@ -56,10 +56,38 @@ export const getQuizById = async (req, res, next ) => {
 // @access Private
 export const submitQuiz = async (req, res, next ) => {
   try {
+    const { answers } = req.body;
 
-  } catch (error) {
-    next(error);
-  }
+    if (!Array.isArray(answers)) {
+      return res.status(400).json({
+        success: false,
+        error: 'Please provide answers array',
+        statusCode: 400
+      });
+    }
+
+    const quiz = await Quiz.findOne({
+      _id: req.params.id,
+      userId: req.user._id
+    });
+
+    if (!quiz) {
+      return res.status(404).json({
+        success: false,
+        error: 'Quiz not found',
+        statusCode: 404
+      });
+    }
+
+    if (quiz.completedAt) {
+      return res.status(400).json({
+        success: false,
+        error: 'Quiz already completed',
+        statusCode: 400
+      });
+    }
+
+    
 };
 
 
