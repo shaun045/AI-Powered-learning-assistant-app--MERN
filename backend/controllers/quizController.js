@@ -87,7 +87,27 @@ export const submitQuiz = async (req, res, next ) => {
       });
     }
 
-    
+    //Process answers
+    let correctCount = 0;
+    const userAnswers = [];
+
+    answers.forEach(answer => {
+      const { questionIndex, selectedAnswer } = answer;
+
+      if (questionIndex < quiz.questions.length) {
+        const question = quiz.questions[questionIndex];
+        const isCorrect = selectedAnswer === question.correctAnswer;
+
+        if (isCorrect) correctCount++;
+
+        userAnswers.push({
+          questionIndex,
+          selectedAnswer,
+          isCorrect,
+          answeredAt: new Date()
+        });
+      }
+    });
 };
 
 
