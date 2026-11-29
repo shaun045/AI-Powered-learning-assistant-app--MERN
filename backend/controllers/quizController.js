@@ -108,6 +108,32 @@ export const submitQuiz = async (req, res, next ) => {
         });
       }
     });
+
+    //Calculate score
+    const score = Math.round((correctCount / quiz.totalQuestions) * 100);
+
+    //Update quiz
+    quiz.userAnswers = userAnswers;
+    quiz.score = score;
+    quiz.completedAt = new Date();
+
+    await quiz.save();
+
+    res.status(200).json({
+      success: true,
+      data: {
+        quizId: quiz._id,
+        score,
+        correctCount,
+        totalQuestions: quiz.totalQuestions,
+        percentage: score,
+        userAnswers
+      },
+      message: 'Quiz submitted successfully'
+    });
+    } catch (error) {
+      next(error);
+    }
 };
 
 
