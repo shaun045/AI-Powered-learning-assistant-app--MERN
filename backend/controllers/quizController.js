@@ -162,6 +162,36 @@ export const getQuizResults = async (req, res, next ) => {
         statusCode: 400
       });
     }
+
+    // Build detailed results
+    const detailedResults = quiz.questions.map((question, index) => {
+      const userAnswer = quiz.userAnswers.find(a => a.questionIndex === index);
+
+      return {
+        questionIndex: index,
+        question: question.question,
+        option: question.options,
+        correctAnswer: question.correctAnswer,
+        selectedAnswer: userAnswer?.selectedAnswer || null,
+        isCorrect: userAnswer?.isCorrect || false,
+        explanation: question.explanation
+      };
+    });
+
+    res.status(200).json({
+      success: true,
+      data: {
+        quiz: {
+          id: quiz._id,
+          title: quiz.title,
+          document: quiz.documentId,
+          score: quiz.score,
+          totalQuestions: quiz.totalQuestions,
+          completedAt: quiz.completedAt
+        },
+        results: detailedResults
+      }
+    });
   } catch (error) {
     next(error);
   }
