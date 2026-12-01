@@ -26,5 +26,13 @@ export const getDashboard = async (req, res, next) => {
       reviewedFlashcards += set.cards.filter(c => c.reviewCount > 0).length;
       starredFlashcards += set.cards.filter(c => c.isStarred).length;
     });
+
+    // Get quiz statistics
+    const quizzes = await Quiz.find({ userId, completedAt:{ $ne: null} });
+    const averageScore = quizzes.length > 0
+      ? Math.round(quizzes.reduce((sum, q) => sum + q.score, 0) / quizzes.length)
+      : 0;
+    
+    
   }
 }
