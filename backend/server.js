@@ -12,6 +12,7 @@ import documentRoutes from './routes/documentRoutes.js'
 import flashcardRoutes from './routes/flashcardRoutes.js'
 import aiRoutes from './routes/aiRoutes.js'
 import quizRoutes from './routes/quizRoutes.js';
+import progressRoutes from './routes/progressRoutes.js'
 
 //ES6 Module_dirname alternative
 const __filename = fileURLToPath(import.meta.url);
@@ -47,6 +48,7 @@ app.use('/api/documents', documentRoutes);
 app.use('/api/flashcards', flashcardRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/quizzes', quizRoutes);
+app.use('/api/progress', progressRoutes);
 
 //404 Handler
 app.use((req, res) => {
