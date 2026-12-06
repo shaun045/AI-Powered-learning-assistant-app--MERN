@@ -36,30 +36,40 @@ const generateSummary = async (documentId) => {
   }
 };
 
-const updateProfile = async (userData) => {
+const chat = async (documentId, message) => {
   try {
-    const response = await axiosInstance.put(API_PATHS.AUTH.UPDATE_PROFILE, userData);
+    const response = await axiosInstance.post(API_PATHS.AI.CHAT, {documentId, question: message});
     return response.data;
   } catch (error) {
-    throw error.response?.data || { message: 'An unknown error occured' };
+    throw error.response?.data || { message: 'Chat request failed' };
   }
 };
 
-const changePassword = async (passwords) => {
+const explainConcept = async (documentId, concept) => {
   try {
-    const response = await axiosInstance.post(API_PATHS.AUTH.CHANGE_PASSWORD, passwords);
+    const response = await axiosInstance.post(API_PATHS.AI.EXPLAIN_CONCEPT, {documentId, concept});
     return response.data;
   } catch (error) {
-    throw error.response?.data || { message: 'An unknown error occured' };
+    throw error.response?.data || { message: 'Failed to generate flashcards' };
   }
 };
 
-const authService = {
-  login,
-  register,
-  getProfile,
-  updateProfile,
-  changePassword
+const getChatHistory = async (documentId) => {
+  try {
+    const response = await axiosInstance.get(API_PATHS.AI.GET_CHAT_HISTORY(documentId));
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || {message: 'Failed to fetch chat history'};
+  }
+}
+
+const aiService = {
+  generateFlashcards,
+  generateQuiz,
+  generateSummary,
+  chat,
+  explainConcept,
+  getChatHistory,
 };
 
-export default authService;
+export default aiService;
