@@ -32,3 +32,20 @@ const deleteDocument = async (id) => {
   }
 };
 
+const getDocumentById = async (id) => {
+  try {
+    const response = await axiosInstance.get(API_PATHS.DOCUMENTS.GET_DOCUMENTS_BY_ID(id));
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || { message: 'Failed to fetch document details' };
+  }
+};
+
+const documentService = {
+  getDocuments,
+  uploadDocument,
+  deleteDocument,
+  getDocumentById
+};
+
+export default documentService;
