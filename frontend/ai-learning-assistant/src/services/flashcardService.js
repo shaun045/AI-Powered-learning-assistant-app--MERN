@@ -36,3 +36,22 @@ const toggleStar = async (cardId) => {
     throw error.response?.data || { message: 'Failed to star flashcard' };
   }
 };
+
+const deleteFlashcardSet = async (id) => {
+  try {
+    const response = await axiosInstance.delete(API_PATHS.FLASHCARDS.DELETE_FLASHCARD_SET(id));
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || { message: 'Failed to delete flashcards' };
+  }
+};
+
+const flashcardService = {
+  getAllFlashcardSets,
+  getFlashcardsForDocument,
+  reviewFlashcard,
+  toggleStar,
+  deleteFlashcardSet,
+};
+
+export default flashcardService;
