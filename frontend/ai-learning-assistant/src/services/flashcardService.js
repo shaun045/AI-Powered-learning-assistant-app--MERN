@@ -26,4 +26,13 @@ const reviewFlashcard = async (cardId, cardIndex) => {
   } catch (error) {
     throw error.response?.data || { message: 'Failed to review flashcard' };
   }
-}
+};
+
+const toggleStar = async (cardId) => {
+  try {
+    const response = await axiosInstance.put(API_PATHS.FLASHCARDS.TOGGLE_STAR(cardId));
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || { message: 'Failed to star flashcard' };
+  }
+};
