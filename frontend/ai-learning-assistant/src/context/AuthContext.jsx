@@ -1,7 +1,8 @@
-import React, { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 
 const AuthContext = createContext();
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (!context) {
@@ -16,6 +17,7 @@ export const AuthProvider = ({ children }) => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/immutability
     checkAuthStatus();
   }, []);
 
@@ -37,7 +39,7 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const login = { userData, token } => {
+  const login = (userData, token) => {
     localStorage.setItem('token', token);
     localStorage.setItem('user', JSON.stringify(userData));
 
@@ -54,8 +56,21 @@ export const AuthProvider = ({ children }) => {
     window.location.href = '/'
   };
 
+  const updateUser = (updatedUserData) => {
+    const newUserData = {...user, ...updatedUserData};
+    localStorage.setItem('user', JSON.stringify(newUserData));
+    setUser(newUserData);
+  };
 
-  const value = {};
+  const value = {
+    user,
+    loading,
+    isAuthenticated,
+    login,
+    logout,
+    updateUser,
+    checkAuthStatus
+  };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
