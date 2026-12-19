@@ -33,7 +33,29 @@ const LoginPage = () => {
   };
 
   return (
-    <div>LoginPage</div>
+    <div className="">
+
+      <div className=""/>
+
+      <div className="">
+        <div className="">
+          {/*Header */}
+          <div className="">
+            <div className="">
+              <BrainCircuit className="" strokeWidth={2}></BrainCircuit>
+            </div>
+            <h1 className="">
+              Welcome back
+            </h1>
+            <p className="">
+              Sign in to continue your journey
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
   )
 }
 
