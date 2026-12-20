@@ -95,6 +95,35 @@ const LoginPage = () => {
                   />
               </div>
             </div>
+
+            {/* Error Message */}
+            {error && (
+              <div className="">
+                <p className="">{error}</p>
+              </div>
+            )}
+
+            {/* Submit Button */}
+            <button 
+              onClick={handleSubmit}
+              disabled={loading}
+              className=""
+            >
+              <span className="">
+                {loading ? (
+                  <>
+                  <div className=""/>
+                    Signing in...
+                  </>
+                ) : (
+                  <>
+                    Sign in
+                    <ArrowRight className="" strokeWidth={2.5} />
+                  </>
+                )}
+              </span>
+              <div className=""/>
+            </button>
           </div>
 
         </div>
