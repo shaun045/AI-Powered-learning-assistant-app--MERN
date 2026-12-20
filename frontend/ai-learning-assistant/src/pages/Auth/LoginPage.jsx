@@ -74,6 +74,27 @@ const LoginPage = () => {
                   />
               </div>
             </div>
+
+            {/* Password Field */}
+            <div className="">
+              <label className="">
+                Password
+              </label>
+              <div className="">
+                <div className={`absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none transition-colors duration-200 ${focusField === 'password' ? 'text-emerald-500' : 'text-slate-400'}`}>
+                  <Lock className="" strokeWidth={2}/>
+                </div>
+                <input 
+                  type="password" 
+                  value={password} 
+                  onChange={(e) => setPassword(e.target.value)}
+                  onFocus={() => setFocusedField('password')}
+                  onBlur={() => setFocusedField(null)}
+                  className=""
+                  placeholder="●●●●●●●●●●"
+                  />
+              </div>
+            </div>
           </div>
 
         </div>
