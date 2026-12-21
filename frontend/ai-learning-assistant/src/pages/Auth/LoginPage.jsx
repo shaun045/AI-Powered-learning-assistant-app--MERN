@@ -125,8 +125,22 @@ const LoginPage = () => {
               <div className=""/>
             </button>
           </div>
-
+        
+        {/* Footer */}
+        <div className="">
+          <p className="">
+            Dont have an account?{' '}
+            <Link to='/register' className="">
+                Sign up
+            </Link>
+          </p>
         </div>
+      </div>
+      
+      {/* Subtle Footer Text */}
+      <p className="">
+        By continuing, you agree to our Terms & Privacy Policy        
+      </p>
       </div>
 
     </div>
