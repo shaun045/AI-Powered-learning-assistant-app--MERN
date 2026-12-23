@@ -127,10 +127,10 @@ const LoginPage = () => {
           </div>
         
         {/* Footer */}
-        <div className="">
-          <p className="">
+        <div className="mt-8 pt-6 border-t border-slate-200/60">
+          <p className="text-center text-sm text-slate-600">
             Dont have an account?{' '}
-            <Link to='/register' className="">
+            <Link to='/register' className="font-semibold text-emerald-600 hover:text-emerald-700 transition-colors duration-200">
                 Sign up
             </Link>
           </p>
@@ -138,7 +138,7 @@ const LoginPage = () => {
       </div>
       
       {/* Subtle Footer Text */}
-      <p className="">
+      <p className="text-center text-xs text-slate-400 mt-6">
         By continuing, you agree to our Terms & Privacy Policy        
       </p>
       </div>
