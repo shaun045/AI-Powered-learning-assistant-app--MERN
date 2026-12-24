@@ -15,6 +15,22 @@ const RegisterPage = () => {
 
   const navigate = useNavigate();
 
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+    setLoading(true);
+    try {
+      const { token, user } = await authService.login(email, password);
+      login(user, token);
+      toast.success('Logged in successfully!');
+      navigate('/dashboard');
+    } catch (err) {
+      setError(err.message || 'Failed to login. Please check your credentials.');
+      toast.error(err.message || 'Failed to login.');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div>RegisterPage</div>
