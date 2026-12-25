@@ -17,23 +17,51 @@ const RegisterPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if(password.length < 6) {
+      setError("Password must be at least 6 characters long.")
+      return
+    }
+
+    setError('');
+    setLoading('');
+
     setError('');
     setLoading(true);
     try {
-      const { token, user } = await authService.login(email, password);
-      login(user, token);
-      toast.success('Logged in successfully!');
-      navigate('/dashboard');
+      await authService.register(username, email, password);
+      toast.success('Registration in successfully! Please login.');
+      navigate('/login');
     } catch (err) {
-      setError(err.message || 'Failed to login. Please check your credentials.');
-      toast.error(err.message || 'Failed to login.');
+      setError(err.message || 'Failed to register. Please try again.');
+      toast.error(err.message || 'Failed to register.');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div>RegisterPage</div>
+    <div className="flex items-center justify-center min-h-screen bg-linear-to-br from-slate-50 via-white to-slate-50">
+
+      <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px, transparent_1px)] bg-size[16px_16px] opacity-30"/>
+
+      <div className="relative w-full max-w-md px-6">
+        <div className="bg-white/80 backdrop-blur-xl border border-slate-200/60 rounded-3xl shadow-xl shadow-slate-200/50 p-10">
+          {/*Header */}
+          <div className="text-center mb-10">
+            <div className="inline-flex items-center justify-center w-14 rounded-2xl bg-linear-to-br from-emerald-400 to-teal-500 shadow-lg shadow-emerald-500/25 mb-6">
+              <BrainCircuit className="w-7 h-7 text-white" strokeWidth={2}></BrainCircuit>
+            </div>
+            <h1 className="text-2xl font-medium text-slate-900 tracking-tight mb-2">
+              Welcome back
+            </h1>
+            <p className="text-slate-500 text-sm">
+              Sign in to continue your journey
+            </p>
+          </div>
+          </div>
+
+          
   )
 }
 
