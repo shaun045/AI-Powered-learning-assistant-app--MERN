@@ -76,6 +76,19 @@ const RegisterPage = () => {
                 <input type="text" value={username} onChange={(e) => setUsername(e.target.value)} onFocus={() => setFocusedField("username")} onBlur={() => setFocusedField(null)} className="" placeholder="yourusername"/>
               </div>
             </div>
+
+            {/* Email Field */}
+            <div className="">
+              <label className="">
+                Email
+              </label>
+              <div className="">
+                <div className={`absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none transition-colors duration-200 ${focusField === "email" ? "text-emerald-500" : "text-slate-400"}`}>
+                  <Mail className="" strokeWidth={2}/>
+                </div>
+                <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} onFocus={() => setFocusedField("email")} onBlur={() => setFocusedField(null)} className="" placeholder="you@example.com"/>
+              </div>
+            </div>
           </div>
 
           {/* Footer */}
