@@ -4,6 +4,7 @@ import { useAuth } from "@/context/AuthContext";
 import authService from "@/services/authService";
 import { BrainCircuit, Mail, Lock, ArrowRight } from "lucide-react";
 import toast from 'react-hot-toast';
+import { User } from "lucide-react";
 
 const RegisterPage = () => {
   const [username, setUsername] = useState("")
@@ -45,27 +46,43 @@ const RegisterPage = () => {
 
         <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px, transparent_1px)] bg-size[16px_16px] opacity-30"/>
 
-        <div className="relative w-full max-w-md px-6">
-          <div className="bg-white/80 backdrop-blur-xl border border-slate-200/60 rounded-3xl shadow-xl shadow-slate-200/50 p-10">
-            {/*Header */}
-            <div className="text-center mb-10">
-              <div className="inline-flex items-center justify-center w-14 rounded-2xl bg-linear-to-br from-emerald-400 to-teal-500 shadow-lg shadow-emerald-500/25 mb-6">
-                <BrainCircuit className="w-7 h-7 text-white" strokeWidth={2}></BrainCircuit>
+          <div className="relative w-full max-w-md px-6">
+            <div className="bg-white/80 backdrop-blur-xl border border-slate-200/60 rounded-3xl shadow-xl shadow-slate-200/50 p-10">
+              {/*Header */}
+              <div className="text-center mb-10">
+                <div className="inline-flex items-center justify-center w-14 rounded-2xl bg-linear-to-br from-emerald-400 to-teal-500 shadow-lg shadow-emerald-500/25 mb-6">
+                  <BrainCircuit className="w-7 h-7 text-white" strokeWidth={2}></BrainCircuit>
+                </div>
+                  <h1 className="text-2xl font-medium text-slate-900 tracking-tight mb-2">
+                    Create an account
+                  </h1>
+                    <p className="text-slate-500 text-sm">
+                      Start your AI-powered learning experience
+                    </p>
               </div>
-              <h1 className="text-2xl font-medium text-slate-900 tracking-tight mb-2">
-                Welcome back
-              </h1>
-              <p className="text-slate-500 text-sm">
-                Sign in to continue your journey
-              </p>
-            </div>
-            </div>
+          </div>
 
-            {/* Footer */}
+          {/* Form */}
+          <div className="">
+            {/* Username Field */}
+            <div className="">
+              <label className="">
+                Username
+              </label>
+              <div className="">
+                <div className={`absolute inset-y-0 left-0 [pl-4 flex items-center pointer-events-none trasition-colors duration-200 ${focusField === "userame" ? "text-emerald-500" : "text-slate-400"}]`}>
+                  <User className="" strokeWidth={2}/>
+                </div>
+                <input type="text" value={username} onChange={(e) => setUsername(e.target.value)} onFocus={() => setFocusedField("username")} onBlur={() => setFocusedField(null)} className="" placeholder="yourusername"/>
+              </div>
+            </div>
+          </div>
+
+          {/* Footer */}
           <div className="mt-8 pt-6 border-t border-slate-200/60">
             <p className="text-center text-sm text-slate-600">
-              Dont have an account?{' '}
-              <Link to='/register' className="font-semibold text-emerald-600 hover:text-emerald-700 transition-colors duration-200">
+              Already have an acount?{' '}
+              <Link to='/login' className="font-semibold text-emerald-600 hover:text-emerald-700 transition-colors duration-200">
                   Sign up
               </Link>
             </p>
