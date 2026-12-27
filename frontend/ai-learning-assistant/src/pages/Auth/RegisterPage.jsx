@@ -104,6 +104,33 @@ const RegisterPage = () => {
             </div>
           </div>
 
+          {/* Error Message */}
+          {error && (
+            <div className="">
+              <p className="">
+                {error}
+              </p>
+            </div>
+          )}
+
+          {/* Submit Button */}
+          <button onClick={handleSubmit} disabled={loading} className="">
+            <span className="">
+              {loading ? (
+                <>
+                  <div className="" />
+                  Creating account...
+                </>
+              ) : (
+                <>
+                  Creat account
+                    <ArrowRight className="" strokeWidth={2.5} 
+                  />
+                </>
+              )}
+            </span>
+          </button>
+
           {/* Footer */}
           <div className="mt-8 pt-6 border-t border-slate-200/60">
             <p className="text-center text-sm text-slate-600">
