@@ -106,8 +106,8 @@ const RegisterPage = () => {
 
           {/* Error Message */}
           {error && (
-            <div className="">
-              <p className="">
+            <div className="rounded-lg bg-red-50 border border-red-200 p-3">
+              <p className="text-xs text-red-600 font-medium text-center">
                 {error}
               </p>
             </div>
